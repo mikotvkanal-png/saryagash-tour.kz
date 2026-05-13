@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanatory Portal - Бронирование санаториев Казахстана</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c5e4f;
+            --primary-dark: #1f4539;
+            --accent: #d4af37;
+            --bg: #f4f7f6;
+            --surface: #ffffff;
+            --text: #26332d;
+            --muted: #5f6c66;
+            --ring: rgba(44, 94, 79, 0.2);
+            --shadow: 0 12px 32px rgba(27, 45, 38, 0.10);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: "Montserrat", sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.55;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(44, 94, 79, 0.09);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .top-menu {
+            display: flex;
+            gap: 18px;
+        }
+
+        .top-menu a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .top-menu a:hover,
+        .top-menu a:focus-visible { color: var(--accent); outline: none; }
+
+        .contact-btn {
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(44, 94, 79, 0.25);
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            min-height: 480px;
+            padding: 48px 20px;
+            background:
+                linear-gradient(135deg, rgba(28, 58, 48, 0.82), rgba(44, 94, 79, 0.64)),
+                url("https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1920&q=80") center / cover no-repeat;
+        }
+
+        .hero-inner { max-width: 920px; }
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: clamp(30px, 5vw, 52px);
+            line-height: 1.12;
+        }
+        .hero p {
+            margin: 0 auto 28px;
+            max-width: 700px;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: clamp(16px, 2.2vw, 20px);
+        }
+
+        .search-box {
+            margin: 0 auto;
+            max-width: 760px;
+            background: #fff;
+            border-radius: 999px;
+            padding: 8px;
+            display: flex;
+            gap: 8px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: 0;
+            border-radius: 999px;
+            padding: 14px 20px;
+            font-size: 15px;
+            color: var(--text);
+            outline: none;
+        }
+
+        .search-box input:focus-visible { box-shadow: inset 0 0 0 2px var(--ring); }
+
+        .search-box button {
+            border: 0;
+            border-radius: 999px;
+            padding: 0 28px;
+            font-weight: 700;
+            cursor: pointer;
+            background: linear-gradient(135deg, #e0bb4a, var(--accent));
+            color: #2f2712;
+            transition: transform 0.15s ease;
+        }
+
+        .search-box button:hover { transform: translateY(-1px); }
+
+        .container {
+            max-width: 1200px;
+            margin: 52px auto;
+            padding: 0 20px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: clamp(24px, 3vw, 34px);
+            color: var(--primary);
+        }
+
+        .result-count {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+            padding-top: 6px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover { transform: translateY(-6px); }
+
+        .card-img {
+            height: 185px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+        }
+
+        .card-price {
+            color: var(--accent);
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: #edf3f1;
+            color: #47554f;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .book-link {
+            margin-top: auto;
+            text-align: center;
+            text-decoration: none;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(44, 94, 79, 0.2);
+            color: var(--primary);
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .book-link:hover,
+        .book-link:focus-visible {
+            background: var(--primary);
+            color: #fff;
+            border-color: transparent;
+            outline: none;
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            background: #fff;
+            padding: 26px;
+            border-radius: 14px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 50px;
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+            padding: 32px 20px;
+        }
+
+        @media (max-width: 860px) {
+            .top-menu { display: none; }
+            .hero { min-height: 430px; }
+        }
+
+        @media (max-width: 640px) {
+            .search-box {
+                border-radius: 16px;
+                flex-direction: column;
+            }
+            .search-box button { height: 46px; }
+            .section-head { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">Sanatory Portal</a>
+            <nav class="top-menu">
+                <a href="index.html">Главная</a>
+                <a href="sanatory-detail.html">Санаторий дня</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <a href="https://wa.me/77759822413" class="contact-btn">WhatsApp</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <h1>Подберем санаторий под ваш бюджет и лечение</h1>
+            <p>Каталог санаториев Сарыагаша: поиск по названию, профилю лечения и бюджету. Поддержка менеджера 24/7.</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Введите название санатория или профиль лечения">
+                <button type="button" id="searchBtn">Найти</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="section-head">
+            <div>
+                <h2>Популярные санатории</h2>
+            </div>
+            <p class="result-count">Найдено: <span id="countValue">22</span></p>
+        </div>
+
+        <div class="grid" id="sanatoryGrid">
+            <article class="card" data-title="керуен керуен 1 жкт минеральные воды сарыагаш">
+                <div class="card-img" style="background-image: url('keruen-main.jpeg');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 21 000 тг / сутки</div>
+                    <h3>Санаторий Керуен 1</h3>
+                    <div class="tags"><span class="tag">ЖКТ</span><span class="tag">Минеральные воды</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-detail.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="арай делюкс premium spa сарыагаш">
+                <div class="card-img" style="background-image: url('Arai Deluxe-Main.jpg');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 27 000 тг / сутки</div>
+                    <h3>Aray Deluxe Thermal</h3>
+                    <div class="tags"><span class="tag">Premium</span><span class="tag">SPA</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-aray-deluxe.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="торе делюкс жкт минеральные воды сарыагаш">
+                <div class="card-img" style="background-image: url('Tore-main.jpeg');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 20 000 тг / сутки</div>
+                    <h3>Tore Deluxe Resort</h3>
+                    <div class="tags"><span class="tag">ЖКТ</span><span class="tag">Минеральные воды</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-tore-deluxe.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="сарыагаш термал premium spa">
+                <div class="card-img" style="background-image: url('Saryagash Termal-main.jpg');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 23 000 тг / сутки</div>
+                    <h3>Saryagash Termal Resort</h3>
+                    <div class="tags"><span class="tag">Premium</span><span class="tag">SPA</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-saryagash-termal.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="катия гранд плаза жкт сарыагаш">
+                <div class="card-img" style="background-image: url('KATIYA GRAND PLAZA-main.jpg');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 22 000 тг / сутки</div>
+                    <h3>Katiya Grand Plaza</h3>
+                    <div class="tags"><span class="tag">ЖКТ</span><span class="tag">Комфорт</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-katiya-grand-plaza.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="комфорт жкт минеральные воды">
+                <div class="card-img" style="background-image: url('Comfort-main.jpg');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 20 000 тг / сутки</div>
+                    <h3>Санаторий Comfort</h3>
+                    <div class="tags"><span class="tag">ЖКТ</span><span class="tag">Минеральные воды</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-comfort.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="хадия palace жкт лечение">
+                <div class="card-img" style="background-image: url('Hadiya-main.jpg');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 15 000 тг / сутки</div>
+                    <h3>Hadiya Palace</h3>
+                    <div class="tags"><span class="tag">ЖКТ</span><span class="tag">Бюджетный</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-hadiya-palace.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="ая жан жкт сарыагаш">
+                <div class="card-img" style="background-image: url('MM-main.jpg');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 14 000 тг / сутки</div>
+                    <h3>Санаторий Ая-Жан</h3>
+                    <div class="tags"><span class="tag">ЖКТ</span><span class="tag">Минеральные воды</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-aya-zhan.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="шипа су жкт воды">
+                <div class="card-img" style="background-image: url('ShipaSu-main.jpg');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 17 000 тг / сутки</div>
+                    <h3>Санаторий Shipa Su</h3>
+                    <div class="tags"><span class="tag">ЖКТ</span><span class="tag">Восстановление</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-shipa-su.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="босага bo sa ga бюджетный">
+                <div class="card-img" style="background-image: url('Bosaga-main.jpg');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 12 000 тг / сутки</div>
+                    <h3>Санаторий Bo Sa Ga</h3>
+                    <div class="tags"><span class="tag">Бюджетный</span><span class="tag">ЖКТ</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-bo-sa-ga.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="rich house сарыагаш премиум spa">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=800&amp;q=80');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 20 000 тг / сутки</div>
+                    <h3>Rich House</h3>
+                    <div class="tags"><span class="tag">Комфорт</span><span class="tag">SPA</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-rich-house.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="аксу аксу жкт сарыагаш">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=800&amp;q=80');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 17 000 тг / сутки</div>
+                    <h3>Санаторий АКСУ</h3>
+                    <div class="tags"><span class="tag">ЖКТ</span><span class="tag">Минеральные воды</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-aksu.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="сарыагаш 777 жкт">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=800&amp;q=80');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 18 000 тг / сутки</div>
+                    <h3>САРЫАГАШ-777</h3>
+                    <div class="tags"><span class="tag">ЖКТ</span><span class="tag">Сарыагаш</span><span class="tag">Семейный</span></div>
+                    <a href="sanatory-saryagash-777.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="инжу inju resort сарыагаш">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=800&amp;q=80');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 16 000 тг / сутки</div>
+                    <h3>Инжу (Inju Resort)</h3>
+                    <div class="tags"><span class="tag">Отдых</span><span class="tag">Лечение</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-inju.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="rauan nury жкт сарыагаш">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=800&amp;q=80');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 18 000 тг / сутки</div>
+                    <h3>RAUAN-NURY</h3>
+                    <div class="tags"><span class="tag">ЖКТ</span><span class="tag">Минеральные воды</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-rauan-nury.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="окси oksi премиум сарыагаш">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=800&amp;q=80');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 25 000 тг / сутки</div>
+                    <h3>Санаторий Окси</h3>
+                    <div class="tags"><span class="tag">Premium</span><span class="tag">SPA</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-oksi.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="алтын булак altin premium">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=800&amp;q=80');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 24 000 тг / сутки</div>
+                    <h3>Алтын булак</h3>
+                    <div class="tags"><span class="tag">Premium</span><span class="tag">ЖКТ</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-altin-bulak.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="ак жайык ak zhayyk жкт">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=800&amp;q=80');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 17 000 тг / сутки</div>
+                    <h3>Ак жайык</h3>
+                    <div class="tags"><span class="tag">ЖКТ</span><span class="tag">Популярный</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-ak-zhayyk.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="дархан darhan сарыагаш">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=800&amp;q=80');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 19 000 тг / сутки</div>
+                    <h3>Санаторий Дархан</h3>
+                    <div class="tags"><span class="tag">ЖКТ</span><span class="tag">Комфорт</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-darhan.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="spa arasan асан сарыагаш">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=800&amp;q=80');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 17 000 тг / сутки</div>
+                    <h3>SPA Arasan</h3>
+                    <div class="tags"><span class="tag">SPA</span><span class="tag">Аква</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-spa-arasan.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="шымбұлақ shymbulak шымбулак бюджет">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=800&amp;q=80');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 14 000 тг / сутки</div>
+                    <h3>Шымбұлақ (SHYMBULAK)</h3>
+                    <div class="tags"><span class="tag">Бюджетный</span><span class="tag">ЖКТ</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-shymbulak.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+
+            <article class="card" data-title="нур асыл nur asyl эконом сарыагаш">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=800&amp;q=80');"></div>
+                <div class="card-content">
+                    <div class="card-price">от 12 000 тг / сутки</div>
+                    <h3>НурАсыл</h3>
+                    <div class="tags"><span class="tag">Эконом</span><span class="tag">ЖКТ</span><span class="tag">Сарыагаш</span></div>
+                    <a href="sanatory-nur-asyl.html" class="book-link">Подробнее</a>
+                </div>
+            </article>
+        </div>
+        <p class="empty-state" id="emptyState">По вашему запросу санатории не найдены. Попробуйте другое название или профиль лечения.</p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sanatory Portal. Подбор и бронирование санаториев Казахстана.</p>
+    </footer>
+
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.getElementById("searchBtn");
+        const cards = Array.from(document.querySelectorAll(".card"));
+        const countValue = document.getElementById("countValue");
+        const emptyState = document.getElementById("emptyState");
+
+        function filterCards() {
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            cards.forEach((card) => {
+                const searchableText = card.dataset.title || "";
+                const isMatch = searchableText.includes(query);
+                card.style.display = isMatch ? "" : "none";
+                if (isMatch) visibleCount += 1;
+            });
+
+            countValue.textContent = visibleCount.toString();
+            emptyState.style.display = visibleCount === 0 ? "block" : "none";
+        }
+
+        searchBtn.addEventListener("click", filterCards);
+        searchInput.addEventListener("input", filterCards);
+        searchInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") filterCards();
+        });
+    </script>
+</body>
+</html>
