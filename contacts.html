@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Sanatory Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c5e4f;
+            --primary-dark: #1f4539;
+            --accent: #d4af37;
+            --bg: #f4f7f6;
+            --surface: #ffffff;
+            --text: #26332d;
+            --muted: #60706a;
+            --ring: rgba(44, 94, 79, 0.2);
+            --shadow: 0 12px 32px rgba(27, 45, 38, 0.10);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Montserrat", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(44, 94, 79, 0.09);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo {
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .top-menu {
+            display: flex;
+            gap: 18px;
+        }
+
+        .top-menu a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .top-menu a:hover,
+        .top-menu a:focus-visible { color: var(--accent); outline: none; }
+
+        .contact-btn {
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(44, 94, 79, 0.25);
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 44px auto;
+            padding: 0 20px;
+        }
+
+        .contact-wrapper {
+            background: var(--surface);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 24px;
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-size: clamp(28px, 3.6vw, 40px);
+            line-height: 1.15;
+        }
+
+        .lead {
+            margin: 0 0 28px;
+            color: var(--muted);
+            max-width: 520px;
+        }
+
+        .contact-card {
+            background: #f6f9f8;
+            border: 1px solid #e4ece9;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+
+        .contact-card h3 {
+            margin: 0 0 4px;
+            color: var(--accent);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .contact-card p {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .contact-card a {
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .contact-form {
+            border: 1px solid #e4ece9;
+            border-radius: 16px;
+            padding: 20px;
+            background: #fcfefd;
+        }
+
+        .contact-form h2 {
+            margin-top: 0;
+            margin-bottom: 14px;
+            color: var(--primary);
+            font-size: 22px;
+        }
+
+        .form-group { margin-bottom: 13px; }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #4f5f58;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #d7e2dd;
+            border-radius: 10px;
+            padding: 11px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fff;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus { box-shadow: 0 0 0 3px var(--ring); border-color: var(--primary); }
+
+        .btn-send {
+            width: 100%;
+            border: 0;
+            border-radius: 10px;
+            padding: 13px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(145deg, var(--primary), var(--primary-dark));
+        }
+
+        .form-note {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .map-container {
+            margin-top: 24px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 360px;
+        }
+
+        footer {
+            margin-top: 44px;
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 860px) {
+            .top-menu { display: none; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">Sanatory Portal</a>
+            <nav class="top-menu">
+                <a href="index.html">Главная</a>
+                <a href="sanatory-detail.html">Санаторий дня</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <a href="https://wa.me/77759822413" class="contact-btn">WhatsApp</a>
+        </div>
+    </header>
+
+<div class="container">
+    <section class="contact-wrapper">
+        <div>
+            <h1>Свяжитесь с нами</h1>
+            <p class="lead">Подберем санаторий с учетом бюджета, диагноза и дат поездки. Обычно отвечаем в течение 5-10 минут.</p>
+
+            <div class="contact-card">
+                <h3>Адрес офиса</h3>
+                <p>Казахстан, Туркестанская область, пос. Коктерек</p>
+            </div>
+            <div class="contact-card">
+                <h3>Телефон и WhatsApp</h3>
+                <p><a href="tel:+77759822413">+7 (775) 982 24 13</a></p>
+                <p><a href="tel:+77785893232">+7 (778) 589 32 32</a></p>
+            </div>
+            <div class="contact-card">
+                <h3>Email</h3>
+                <p><a href="mailto:info@sanatory-portal.kz">info@sanatory-portal.kz</a></p>
+            </div>
+            <div class="contact-card">
+                <h3>Instagram</h3>
+                <p><a href="#">@sanatory.kaz</a></p>
+            </div>
+        </div>
+
+        <form class="contact-form" id="requestForm">
+            <h2>Оставить заявку</h2>
+            <div class="form-group">
+                <label for="name">Ваше имя</label>
+                <input id="name" type="text" placeholder="Иван Иванов" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Телефон (WhatsApp)</label>
+                <input id="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Что вас интересует</label>
+                <textarea id="message" rows="4" placeholder="Например: Санаторий Керуен, лечение ЖКТ"></textarea>
+            </div>
+            <button type="submit" class="btn-send">Отправить заявку</button>
+            <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        </form>
+    </section>
+
+    <section class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11986.711904732688!2d69.176043!3d41.413289!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38af9983995f5773%3A0xc34371a5c68b3f!2z0JrQvtC60YLQtdGA0LXQug!5e0!3m2!1sru!2skz!4v1715600000000!5m2!1sru!2skz" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2026 Sanatory Portal. Работаем ежедневно с 09:00 до 20:00.</p>
+</footer>
+
+<script>
+    const requestForm = document.getElementById("requestForm");
+    requestForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        alert("Спасибо! Ваша заявка отправлена. Менеджер свяжется с вами в ближайшее время.");
+        requestForm.reset();
+    });
+</script>
+
+</body>
+</html>
